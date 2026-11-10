@@ -93,5 +93,4 @@ tests/             Vitest tests
 
 ## AI tools used
 
-<!-- Keep this section accurate: the course requires declaring which AI tool was used and for what. -->
-- **Claude (Anthropic):** helped draft the initial project setup, the database schema, the seed data, the catalog and login pages, and the presentation slides. Every part was reviewed by the team, and each member can explain the code they committed.
+-We used Claude (Anthropic) throughout the project. It helped with the initial setup and build configuration, wrote and refined code during development, reviewed our build, suggested implementation approaches, and helped debug issues.
