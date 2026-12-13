@@ -30,6 +30,9 @@ export async function Header() {
           </Link>
           {session ? (
             <>
+              <Link href="/cart" className="hover:text-roast">
+                Cart
+              </Link>
               {session.user.role === "ADMIN" && (
                 <Link href="/admin" className="hover:text-roast">
                   Admin
