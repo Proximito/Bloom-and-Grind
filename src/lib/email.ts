@@ -32,7 +32,9 @@ export async function sendOrderConfirmation(orderNumber: string): Promise<void> 
     return;
   }
 
-  const res = await fetch(`https://sandbox.api.mailtrap.io/api/send/${inboxId}`, {
+  // EU-region Mailtrap accounts use sandbox.api.eu.mailtrap.io; the token only works on its own region's host.
+  const host = process.env.MAILTRAP_API_HOST || "sandbox.api.mailtrap.io";
+  const res = await fetch(`https://${host}/api/send/${inboxId}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
