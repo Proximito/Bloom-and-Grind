@@ -102,7 +102,7 @@ npm test
 
 Set these in `.env`. They are the test values only:
 
-- `STRIPE_SECRET_KEY` (starts with `sk_test_`) and `STRIPE_WEBHOOK_SECRET` (starts with `whsec_`). Forward webhooks to the app with `stripe listen --forward-to localhost:3000/api/webhooks/stripe`.
+- `STRIPE_SECRET_KEY` (starts with `sk_test_`) and `STRIPE_WEBHOOK_SECRET` (starts with `whsec_`). With Docker Compose, the `stripe` service forwards webhooks to the app automatically (it logs in with `STRIPE_SECRET_KEY`); get the secret with `docker compose run --rm --no-deps stripe listen --print-secret`. Without Docker, run `stripe listen --forward-to localhost:3000/api/webhooks/stripe` yourself. A payment made while no listener runs leaves the order `NEW`; resend its event with `stripe events resend <evt_id>`.
 - `MAILTRAP_API_TOKEN` and `MAILTRAP_INBOX_ID` for the sandbox inbox. Without them the email is printed in the console. For an EU-region Mailtrap account also set `MAILTRAP_API_HOST=sandbox.api.eu.mailtrap.io` (check the host in the inbox's Integration → API example).
 
 Test card: 4242 4242 4242 4242, any future date, any CVC.

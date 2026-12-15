@@ -29,6 +29,16 @@ services:
     volumes:
       - uploads:/app/public/uploads
 
+  # Local only: forwards Stripe test-mode webhooks to the app, so `docker compose up` replaces running
+  # `stripe listen` by hand. It signs with the same whsec_ secret, which must be STRIPE_WEBHOOK_SECRET in .env.
+  stripe:
+    image: stripe/stripe-cli:latest
+    environment:
+      STRIPE_API_KEY: ${STRIPE_SECRET_KEY}
+    command: listen --forward-to http://app:3000/api/webhooks/stripe --events checkout.session.completed,checkout.session.expired
+    depends_on:
+      - app
+
 volumes:
   pgdata:
   uploads:
